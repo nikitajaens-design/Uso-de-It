@@ -1,0 +1,832 @@
+index.html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio de Producción: Los 3 IT - Jaens Language Club</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header con logo */
+        .header {
+            background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            color: white;
+        }
+
+        .logo-container {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .logo-container img {
+            max-width: 100px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .logo-fallback {
+            display: none;
+            color: #1976d2;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .logo-fallback span {
+            display: block;
+            color: #4caf50;
+            font-size: 12px;
+        }
+
+        .header-content h1 {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header-content p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        /* Secciones */
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid;
+        }
+
+        .section-number {
+            background: #ffd700;
+            color: #333;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .section-title {
+            flex: 1;
+        }
+
+        .section-title h2 {
+            color: #1976d2;
+            font-size: 1.4em;
+            margin-bottom: 5px;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        /* Colores por sección */
+        .section-1 .section-header { border-color: #00b0ff; }
+        .section-1 .section-number { background: #00b0ff; color: white; }
+        .section-1 .section-title h2 { color: #01579b; }
+
+        .section-2 .section-header { border-color: #e040fb; }
+        .section-2 .section-number { background: #e040fb; color: white; }
+        .section-2 .section-title h2 { color: #4a148c; }
+
+        .section-3 {
+            background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+            border: 3px solid #ff8f00;
+        }
+        .section-3 .section-header { border-color: #ff8f00; }
+        .section-3 .section-number { background: #ff8f00; color: white; }
+        .section-3 .section-title h2 { color: #e65100; }
+
+        /* Ejercicios */
+        .exercise-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #ddd;
+            transition: all 0.3s ease;
+        }
+
+        .exercise-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .exercise-item.weather { border-left-color: #00b0ff; background: #e1f5fe; }
+        .exercise-item.abstract { border-left-color: #e040fb; background: #f3e5f5; }
+        .exercise-item.substitution { border-left-color: #76ff03; background: #e8f5e9; }
+
+        .exercise-number {
+            font-weight: bold;
+            color: #1976d2;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .spanish-text {
+            font-size: 1.1em;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .hint {
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        /* Inputs */
+        .input-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .english-input {
+            flex: 1;
+            min-width: 300px;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .english-input:focus {
+            outline: none;
+            border-color: #1976d2;
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+        }
+
+        .english-input.correct {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .english-input.incorrect {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .check-btn {
+            background: #1976d2;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .check-btn:hover {
+            background: #1565c0;
+            transform: translateY(-2px);
+        }
+
+        .feedback-icon {
+            font-size: 1.5em;
+            display: none;
+        }
+
+        .feedback-icon.show { display: inline; }
+
+        /* Sección 3 - Párrafo */
+        .writing-requirements {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px dashed #ff8f00;
+        }
+
+        .writing-requirements h3 {
+            color: #e65100;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .req-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+        }
+
+        .req-list li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95em;
+        }
+
+        .req-list li::before {
+            content: '✓';
+            color: #4caf50;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .paragraph-area {
+            width: 100%;
+            min-height: 200px;
+            padding: 20px;
+            border: 2px solid #ff8f00;
+            border-radius: 10px;
+            font-size: 1.1em;
+            line-height: 1.8;
+            resize: vertical;
+            font-family: inherit;
+            background: white;
+        }
+
+        .paragraph-area:focus {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(255, 143, 0, 0.1);
+        }
+
+        .word-count {
+            text-align: right;
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        /* Botones de acción */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Modal de resultados */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.8em;
+            color: #1976d2;
+            margin-bottom: 15px;
+        }
+
+        .modal-text {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .score-display {
+            font-size: 3em;
+            font-weight: bold;
+            color: #4caf50;
+            margin: 20px 0;
+        }
+
+        .close-modal {
+            background: #1976d2;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .input-group {
+                flex-direction: column;
+            }
+            
+            .english-input {
+                min-width: 100%;
+            }
+            
+            h1 { font-size: 1.4em; }
+        }
+
+        /* Guía rápida */
+        .quick-guide {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 2px solid #1976d2;
+        }
+
+        .quick-guide h3 {
+            color: #1565c0;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .guide-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+
+        .guide-item.weather { border-color: #00b0ff; }
+        .guide-item.abstract { border-color: #e040fb; }
+        .guide-item.substitution { border-color: #76ff03; }
+
+        .guide-item strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .guide-item small {
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-container">
+                <img src="Logo.jpg" alt="Jaens Language Club" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="logo-fallback">
+                    JAENS
+                    <span>LANGUAGE CLUB</span>
+                </div>
+            </div>
+            <div class="header-content">
+                <h1>📝 Ejercicio de Producción Escrita</h1>
+                <p>Los 3 usos de "IT" en inglés - Demuestra lo que sabes</p>
+            </div>
+        </div>
+
+        <!-- Guía rápida -->
+        <div class="quick-guide">
+            <h3>📚 Guía Rápida</h3>
+            <div class="guide-grid">
+                <div class="guide-item weather">
+                    <strong>🌦️ Clima/Tiempo</strong>
+                    <small>It is raining, It is cold, It is night</small>
+                </div>
+                <div class="guide-item abstract">
+                    <strong>💭 Situación/Abstracto</strong>
+                    <small>It is possible, It is important, It is late</small>
+                </div>
+                <div class="guide-item substitution">
+                    <strong>🔄 Sustitución</strong>
+                    <small>I think it is good, I like it, I don't get it</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección 1: Traducción -->
+        <div class="section section-1">
+            <div class="section-header">
+                <div class="section-number">1</div>
+                <div class="section-title">
+                    <h2>Traducción (Español → Inglés)</h2>
+                    <p>Traduce las siguientes oraciones. Presta atención al uso de "IT"</p>
+                </div>
+            </div>
+
+            <div class="exercise-item weather">
+                <div class="exercise-number">1.</div>
+                <div class="spanish-text">Está lloviendo mucho hoy.</div>
+                <div class="hint">💡 Usa "IT" para el clima</div>
+                <div class="input-group">
+                    <input type="text" class="english-input" id="trans1" placeholder="Escribe en inglés...">
+                    <button class="check-btn" onclick="checkTranslation(1, 'it is raining a lot today', ['it is raining', 'raining'])">Verificar</button>
+                    <span class="feedback-icon" id="icon1"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item abstract">
+                <div class="exercise-number">2.</div>
+                <div class="spanish-text">Es importante estudiar todos los días.</div>
+                <div class="hint">💡 Usa "IT" para lo abstracto</div>
+                <div class="input-group">
+                    <input type="text" class="english-input" id="trans2" placeholder="Escribe en inglés...">
+                    <button class="check-btn" onclick="checkTranslation(2, 'it is important to study every day', ['it is important', 'important to study'])">Verificar</button>
+                    <span class="feedback-icon" id="icon2"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item substitution">
+                <div class="exercise-number">3.</div>
+                <div class="spanish-text">Creo que es una buena idea.</div>
+                <div class="hint">💡 Usa "IT" como sustituto</div>
+                <div class="input-group">
+                    <input type="text" class="english-input" id="trans3" placeholder="Escribe en inglés...">
+                    <button class="check-btn" onclick="checkTranslation(3, 'i think it is a good idea', ['i think it is', 'it is a good idea'])">Verificar</button>
+                    <span class="feedback-icon" id="icon3"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item weather">
+                <div class="exercise-number">4.</div>
+                <div class="spanish-text">Hace mucho frío en invierno.</div>
+                <div class="hint">💡 Recuerda: "Hace frío" = "It is cold"</div>
+                <div class="input-group">
+                    <input type="text" class="english-input" id="trans4" placeholder="Escribe en inglés...">
+                    <button class="check-btn" onclick="checkTranslation(4, 'it is very cold in winter', ['it is cold', 'cold in winter'])">Verificar</button>
+                    <span class="feedback-icon" id="icon4"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección 2: Completa -->
+        <div class="section section-2">
+            <div class="section-header">
+                <div class="section-number">2</div>
+                <div class="section-title">
+                    <h2>Completa con "IT"</h2>
+                    <p>Escribe la palabra "IT" donde corresponda (mayúscula o minúscula)</p>
+                </div>
+            </div>
+
+            <div class="exercise-item weather">
+                <div class="exercise-number">5.</div>
+                <div class="spanish-text">_____ is snowing outside. (Está nevando afuera)</div>
+                <div class="input-group">
+                    <input type="text" class="english-input" id="comp1" placeholder="Escribe IT o It...">
+                    <button class="check-btn" onclick="checkComplete(1, 'it')">Verificar</button>
+                    <span class="feedback-icon" id="iconComp1"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item abstract">
+                <div class="exercise-number">6.</div>
+                <div class="spanish-text">I think _____ is possible to learn English. (Creo que es posible aprender inglés)</div>
+                <div class="input-group">
+                    <input type="text" class="english-input" id="comp2" placeholder="Escribe IT o It...">
+                    <button class="check-btn" onclick="checkComplete(2, 'it')">Verificar</button>
+                    <span class="feedback-icon" id="iconComp2"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item weather">
+                <div class="exercise-number">7.</div>
+                <div class="spanish-text">_____ is very hot today. (Hace mucho calor hoy)</div>
+                <div class="input-group">
+                    <input type="text" class="english-input" id="comp3" placeholder="Escribe IT o It...">
+                    <button class="check-btn" onclick="checkComplete(3, 'it')">Verificar</button>
+                    <span class="feedback-icon" id="iconComp3"></span>
+                </div>
+            </div>
+
+            <div class="exercise-item substitution">
+                <div class="exercise-number">8.</div>
+                <div class="spanish-text">I don't understand _____. (No lo entiendo)</div>
+                <div class="input-group">
+                    <input type="text" class="english-input" id="comp4" placeholder="Escribe IT o It...">
+                    <button class="check-btn" onclick="checkComplete(4, 'it')">Verificar</button>
+                    <span class="feedback-icon" id="iconComp4"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección 3: Producción Libre -->
+        <div class="section section-3">
+            <div class="section-header">
+                <div class="section-number">3</div>
+                <div class="section-title">
+                    <h2>🌟 Producción Libre - Escribe un Párrafo</h2>
+                    <p>¡Demuestra que dominas los 3 usos de "IT"!</p>
+                </div>
+            </div>
+
+            <div class="writing-requirements">
+                <h3>📝 Requisitos del párrafo:</h3>
+                <ul class="req-list">
+                    <li>Usa <strong>"IT"</strong> para el clima (1 vez)</li>
+                    <li>Usa <strong>"IT"</strong> para algo abstracto (1 vez)</li>
+                    <li>Usa <strong>"IT"</strong> como sustituto de una idea (1 vez)</li>
+                    <li>Mínimo <strong>5 oraciones</strong> completas</li>
+                    <li>Tema: Describe <strong>tu día de hoy</strong></li>
+                </ul>
+            </div>
+
+            <textarea 
+                class="paragraph-area" 
+                id="paragraph" 
+                placeholder="Escribe aquí tu párrafo en inglés... Por ejemplo: Today is a good day. It is sunny outside. It is important to study English. I think it is fun to learn new words. I like it!"
+            ></textarea>
+            <div class="word-count" id="wordCount">0 palabras | 0 oraciones</div>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="action-buttons">
+            <button class="btn btn-secondary" onclick="clearAll()">🔄 Limpiar Todo</button>
+            <button class="btn btn-primary" onclick="finishExercise()">✓ Terminar Ejercicio</button>
+        </div>
+    </div>
+
+    <!-- Modal de resultados -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <div class="modal-icon" id="modalIcon">🎉</div>
+            <h2 class="modal-title" id="modalTitle">¡Excelente trabajo!</h2>
+            <div class="modal-text" id="modalText">Has completado el ejercicio</div>
+            <div class="score-display" id="modalScore">6/8</div>
+            <button class="close-modal" onclick="closeModal()">Continuar</button>
+        </div>
+    </div>
+
+    <script>
+        let scores = {
+            translation: 0,
+            completion: 0,
+            paragraph: 0
+        };
+
+        // Verificar traducción
+        function checkTranslation(num, correctAnswer, acceptableAnswers) {
+            const input = document.getElementById(`trans${num}`);
+            const icon = document.getElementById(`icon${num}`);
+            const value = input.value.toLowerCase().trim();
+            
+            if (!value) {
+                alert('Por favor escribe una respuesta');
+                return;
+            }
+
+            const isCorrect = value === correctAnswer || 
+                             acceptableAnswers.some(ans => value.includes(ans.toLowerCase()));
+            
+            input.classList.remove('correct', 'incorrect');
+            icon.classList.add('show');
+            
+            if (isCorrect) {
+                input.classList.add('correct');
+                icon.textContent = '✅';
+                scores.translation++;
+            } else {
+                input.classList.add('incorrect');
+                icon.textContent = '❌';
+                // Mostrar respuesta correcta después de 2 segundos
+                setTimeout(() => {
+                    if (confirm(`La respuesta correcta es:\n"${correctAnswer}"\n\n¿Quieres copiarla al campo?`)) {
+                        input.value = correctAnswer;
+                        input.classList.remove('incorrect');
+                        input.classList.add('correct');
+                        icon.textContent = '✓';
+                    }
+                }, 500);
+            }
+        }
+
+        // Verificar completar
+        function checkComplete(num, correctAnswer) {
+            const input = document.getElementById(`comp${num}`);
+            const icon = document.getElementById(`iconComp${num}`);
+            const value = input.value.toLowerCase().trim();
+            
+            if (!value) {
+                alert('Por favor escribe IT');
+                return;
+            }
+
+            const isCorrect = value === correctAnswer;
+            
+            input.classList.remove('correct', 'incorrect');
+            icon.classList.add('show');
+            
+            if (isCorrect) {
+                input.classList.add('correct');
+                icon.textContent = '✅';
+                scores.completion++;
+            } else {
+                input.classList.add('incorrect');
+                icon.textContent = '❌';
+                setTimeout(() => {
+                    alert(`Recuerda: La respuesta es "${correctAnswer}" (sin importar mayúsculas)`);
+                }, 300);
+            }
+        }
+
+        // Contar palabras y oraciones
+        document.getElementById('paragraph').addEventListener('input', function(e) {
+            const text = e.target.value;
+            const words = text.trim().split(/\s+/).filter(w => w.length > 0).length;
+            const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0).length;
+            document.getElementById('wordCount').textContent = `${words} palabras | ${sentences} oraciones`;
+        });
+
+        // Finalizar ejercicio
+        function finishExercise() {
+            const paragraph = document.getElementById('paragraph').value.trim();
+            
+            if (!paragraph) {
+                alert('Por favor escribe el párrafo en la Sección 3 antes de terminar');
+                return;
+            }
+
+            // Calcular puntuación del párrafo
+            const pLower = paragraph.toLowerCase();
+            let paragraphScore = 0;
+            let feedback = [];
+
+            // Verificar tipos de IT
+            const hasWeather = /\bit is (raining|snowing|cold|hot|sunny|cloudy|windy|night|day)\b/.test(pLower);
+            const hasAbstract = /\bit is (important|necessary|possible|impossible|difficult|easy|late|early|good|bad)\b/.test(pLower);
+            const hasSubstitution = /\b(i think|i believe|i find|i like|i don't like|i love|i hate|i don't understand|i get) it\b/.test(pLower) ||
+                                   /\bit (is|was) (a good idea|a bad idea|interesting|boring|fun|great)\b/.test(pLower);
+
+            if (hasWeather) {
+                paragraphScore += 2;
+                feedback.push('✓ Usaste IT para el clima');
+            } else {
+                feedback.push('✗ Falta: IT para el clima (ej: It is sunny)');
+            }
+
+            if (hasAbstract) {
+                paragraphScore += 2;
+                feedback.push('✓ Usaste IT para lo abstracto');
+            } else {
+                feedback.push('✗ Falta: IT para lo abstracto (ej: It is important)');
+            }
+
+            if (hasSubstitution) {
+                paragraphScore += 2;
+                feedback.push('✓ Usaste IT como sustituto');
+            } else {
+                feedback.push('✗ Falta: IT como sustituto (ej: I think it is good)');
+            }
+
+            // Verificar longitud
+            const sentences = paragraph.split(/[.!?]+/).filter(s => s.trim().length > 0).length;
+            if (sentences >= 5) {
+                paragraphScore += 2;
+                feedback.push(`✓ Tienes ${sentences} oraciones`);
+            } else {
+                feedback.push(`✗ Necesitas al menos 5 oraciones (tienes ${sentences})`);
+            }
+
+            // Mostrar resultado
+            const totalScore = scores.translation + scores.completion + paragraphScore;
+            const maxScore = 14; // 4 trans + 4 comp + 6 para
+            
+            document.getElementById('modalIcon').textContent = totalScore >= 10 ? '🏆' : totalScore >= 7 ? '⭐' : '💪';
+            document.getElementById('modalTitle').textContent = totalScore >= 10 ? '¡Excelente trabajo!' : '¡Buen intento!';
+            document.getElementById('modalText').innerHTML = feedback.join('<br>');
+            document.getElementById('modalScore').textContent = `${totalScore}/${maxScore}`;
+            
+            document.getElementById('modal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('show');
+        }
+
+        function clearAll() {
+            if (confirm('¿Estás seguro de que quieres borrar todas tus respuestas?')) {
+                document.querySelectorAll('.english-input').forEach(input => {
+                    input.value = '';
+                    input.classList.remove('correct', 'incorrect');
+                });
+                document.querySelectorAll('.feedback-icon').forEach(icon => {
+                    icon.classList.remove('show');
+                });
+                document.getElementById('paragraph').value = '';
+                document.getElementById('wordCount').textContent = '0 palabras | 0 oraciones';
+                scores = { translation: 0, completion: 0, paragraph: 0 };
+            }
+        }
+
+        // Cerrar modal al hacer clic fuera
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+    </script>
+</body>
+</html>
